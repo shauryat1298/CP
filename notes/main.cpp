@@ -6,6 +6,7 @@
 #include <queue>
 #include <functional>
 #include <set>
+#include <map>
 using namespace std;
 
 // Pairs
@@ -171,7 +172,7 @@ void explainPQ(){
 }
 
 void explainSet(){
-    set<int> st;
+    set<int> st; // Everything is stored in sorted order and unique, all operations are logn time
     st.insert(1);
     st.emplace(2);
     st.insert(2);
@@ -180,10 +181,62 @@ void explainSet(){
 
     // Functionality of insert in vector can also be used, that only increases efficiency
 
-    auto it = st.find(3);
-    auto it1 = st.find(6);
-    
-    st.erase(5);
+    auto it = st.find(3); // returns iterator
+    auto it1 = st.find(6); // returns st.end()
+    // For <C++20: use st.count()- returns 1 or 0
+
+    st.erase(5); // take log time
+
+    int cnt = st.count(1);
+
+    auto it3 = st.find(3);
+    st.erase(it3);
+
+    // {1, 2, 3, 4, 5}
+    auto it4 = st.find(2);
+    auto it5 = st.find(4);
+    st.erase(it4, it5); // after erase {1, 4, 5} [first, last)
+
+    auto it6 = st.lower_bound(2);
+    auto it7 = st.upper_bound(3);
+}
+
+void explainMultiSet(){
+    // Everything same as set other it stores duplicates also
+    multiset<int> ms;
+    ms.insert(1); // {1}
+    ms.insert(1); // {1, 1}
+    ms.insert(1); // {1, 1, 1}
+
+    ms.erase(1); // all 1's are erased
+
+    int cnt = ms.count(1);
+
+    // only a single one erased
+    ms.erase(ms.find(1));
+    // ms.erase(ms.find(1), ms.find(1)+2);
+
+    // Unordered Set- lower bound and upper bound doesn't work, does not store in any particular order 
+    // (hence time complexity a bit better other than collisions)
+
+}
+
+void explainMap(){
+    // Map stores key in sorted order
+    // Multimap you can store duplicate keys, rest same
+    // Unordered map, no order, generally works in o(1) time, worst case O(n)
+    map<int, int> mpp;
+    map<int, pair<int, int>> mpp1;
+    map<pair<int, int>, int> mpp2;
+
+    mpp[1] = 2;
+    mpp.insert({3, 1});
+    mpp.insert({2, 2});
+    for (auto it: mpp) cout<<it.first<<" "<<it.second<<"\n";
+
+    auto it1 = mpp.count(3);
+    cout<<it1;
+
 }
 
 int main(){
@@ -192,6 +245,9 @@ int main(){
     // explainList();
     // explainStack();
     // explainQueue();
-    explainPQ();
+    // explainPQ();
+    // explainSet();
+    // explainMultiSet();
+    explainMap();
     return 0;
 }
